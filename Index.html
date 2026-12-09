@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My GOD'SGIFT ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --pink: #d889a1;
+  --deep: #a95e77;
+  --cream: #fffaf2;
+  --brown: #634941;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg,#f9dce5,#fff4e9,#f5e1e9);
+  font-family: 'DM Sans',sans-serif;
+  color: var(--brown);
+  overflow-x: hidden;
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #d889a1;
+  opacity: .55;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 490px;
+  text-align: center;
+}
+
+.small-heading {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #ad7181;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(39px,10vw,57px);
+  color: #a85e76;
+  line-height: 1.15;
+}
+
+.intro {
+  font-size: 14px;
+  color: #987a75;
+  margin: 15px 0 30px;
+  line-height: 1.8;
+}
+
+.envelope-area {
+  margin: 35px auto 20px;
+  cursor: pointer;
+  width: 220px;
+}
+
+.envelope {
+  position: relative;
+  height: 145px;
+  background: #d98da2;
+  border-radius: 5px;
+  box-shadow: 0 15px 30px #a76a7c30;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 90px solid #edb9c8;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "♥";
+  position: absolute;
+  top: 52px;
+  left: 92px;
+  font-size: 34px;
+  color: #fff7ed;
+  z-index: 4;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #e9aabb;
+  clip-path: polygon(0 0,100% 0,50% 62%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 5;
+}
+
+.envelope-area.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.tap {
+  font-size: 12px;
+  color: #a67a80;
+  margin: 22px 0 35px;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: var(--cream);
+  padding: 32px 25px;
+  border-radius: 18px;
+  border: 1px solid #efdcd3;
+  box-shadow: 0 18px 55px #9f65741c;
+  animation: reveal .9s ease forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-top {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.letter-top .heart {
+  font-size: 30px;
+}
+
+.letter h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 28px;
+  color: #ad657b;
+  margin-top: 12px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 17px;
+  color: #71564d;
+}
+
+#typedText {
+  font-size: 14px;
+  line-height: 2;
+  color: #71564d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#typedText::after {
+  content: "|";
+  color: #bd778d;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.signature {
+  text-align: right;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #aa657a;
+  margin-top: 30px;
+}
+
+.final-section {
+  display: none;
+  text-align: center;
+  margin-top: 28px;
+  animation: reveal .8s ease;
+}
+
+.final-section h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 25px;
+  color: #a95e77;
+  margin-bottom: 12px;
+}
+
+.final-section p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #8c6c69;
+}
+
+button {
+  background: #bd778d;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 23px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #a35d74;
+  transform: translateY(-3px);
+}
+
+.footer {
+  margin-top: 35px;
+  color: #a98181;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:400px) {
+  .letter {
+    padding: 25px 19px;
+  }
+  #typedText {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+
+<main class="page">
+<div class="container">
+
+  <div class="small-heading">
+    A LITTLE SOMETHING FROM MY HEART
+  </div>
+
+  <h1>My GOD'SGIFT ❤️</h1>
+
+  <p class="intro">
+    There are things I should have said earlier.<br>
+    Today, I want you to read them.
+  </p>
+
+  <div class="envelope-area" id="envelopeArea"
+       onclick="openLetter()">
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+    </div>
+  </div>
+
+  <div class="tap" id="tapText">
+    ✨ Tap the envelope to open your letter ✨
+  </div>
+
+  <section class="letter" id="letter">
+
+    <div class="letter-top">
+      <div class="heart">💗</div>
+      <h2>To My Beautiful GOD'SGIFT</h2>
+      <p style="text-align:center;color:#b18480;">
+        A sincere letter from GOD'STIME
+      </p>
+    </div>
+
+    <div id="typedText"></div>
+
+    <div class="signature" id="signature"
+         style="display:none;">
+      Always sincerely,<br>
+      GOD'STIME ❤️
+    </div>
+
+    <div class="final-section" id="finalSection">
+
+      <h3>One Last Thing... 💌</h3>
+
+      <p>
+        Thank you for taking the time to read my
+        letter. Whatever you decide, I hope you
+        know that this apology comes from a sincere
+        place in my heart.
+      </p>
+
+      <p style="margin-top:15px;">
+        You deserve kindness, respect and peace.
+        I'm sorry I didn't give you that.
+      </p>
+
+      <button onclick="replay()">
+        Read My Letter Again ❤️
+      </button>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    CREATED WITH SINCERITY · GOD'STIME © 2026
+  </div>
+
+</div>
+</main>
+
+<script>
+
+// FLOATING HEARTS AND PETALS
+
+const petals = document.getElementById("petals");
+
+for(let i=0; i<24; i++){
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.textContent = Math.random() > .5 ? "♥" : "✿";
+  p.style.left = Math.random()*100+"%";
+  p.style.animationDuration = (8+Math.random()*10)+"s";
+  p.style.animationDelay = Math.random()*8+"s";
+  p.style.fontSize = (12+Math.random()*15)+"px";
+  petals.appendChild(p);
+}
+
+// APOLOGY LETTER CONTENT
+
+const apology = [
+  "My dear GOD'SGIFT, ❤️\n\n",
+
+  "I have been thinking about you and everything that happened between us. Honestly, it hurts knowing that my actions have made you unhappy.\n\n",
+
+  "I am deeply sorry for slapping you at school. You didn't deserve that treatment. I was wrong, and there is no excuse for what I did. You deserve respect, always.\n\n",
+
+  "I am also sorry about the night I called and your mum answered. I panicked and ran away from the call instead of handling the situation maturely. I should have done better.\n\n",
+
+  "Seeing you yesterday and feeling the distance between us made me realise that I have hurt someone who means a lot to me.\n\n",
+
+  "GOD'SGIFT, I miss our conversations, our laughter and the beautiful moments we share. But I understand that missing those moments doesn't mean I can rush you into forgiving me.\n\n",
+
+  "I don't want to be someone who only knows how to say 'I love you'. I want my actions to show you respect, kindness and maturity. I will work on myself and never use anger as an excuse to hurt you again.\n\n",
+
+  "I am not asking you to forget what happened. I am simply asking you to believe that I recognise my mistake and genuinely want to become better.\n\n",
+
+  "Take your time, my love. Your feelings matter, and I will respect your space.\n\n",
+
+  "I am truly sorry, GOD'SGIFT. ❤️\n\n"
+];
+
+let typingTimer;
+let opened = false;
+
+// OPEN ENVELOPE
+
+function openLetter(){
+
+  if(opened) return;
+  opened = true;
+
+  const envelope = document.getElementById("envelopeArea");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+
+    envelope.classList.add("hidden");
+
+    document.getElementById("tapText")
+      .classList.add("hidden");
+
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+
+    typeLetter();
+
+    letter.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  },700);
+}
+
+// AUTOMATIC TYPEWRITER
+
+function typeLetter(){
+
+  clearTimeout(typingTimer);
+
+  const output = document.getElementById("typedText");
+  const signature = document.getElementById("signature");
+  const finalSection = document.getElementById("finalSection");
+
+  output.textContent = "";
+  signature.style.display = "none";
+  finalSection.style.display = "none";
+
+  let paragraph = 0;
+  let character = 0;
+
+  function type(){
+
+    if(paragraph >= apology.length){
+
+      signature.style.display = "block";
+
+      setTimeout(() => {
+        finalSection.style.display = "block";
+      },1200);
+
+      return;
+    }
+
+    const current = apology[paragraph];
+
+    if(character < current.length){
+
+      output.textContent += current.charAt(character);
+
+      character++;
+
+      typingTimer = setTimeout(type,32);
+
+    }else{
+
+      paragraph++;
+      character = 0;
+
+      typingTimer = setTimeout(type,350);
+
+    }
+  }
+
+  type();
+}
+
+// REPLAY THE ENTIRE EXPERIENCE
+
+function replay(){
+
+  clearTimeout(typingTimer);
+
+  opened = false;
+
+  document.getElementById("letter").style.display = "none";
+
+  document.getElementById("finalSection").style.display = "none";
+
+  document.getElementById("signature").style.display = "none";
+
+  document.getElementById("envelopeArea")
+    .classList.remove("hidden","open");
+
+  document.getElementById("tapText")
+    .classList.remove("hidden");
+
+  document.getElementById("typedText").textContent = "";
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
